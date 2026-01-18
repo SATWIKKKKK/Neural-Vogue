@@ -28,7 +28,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <motion.div 
+          <motion.div
             className="w-11 h-11 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-magenta flex items-center justify-center font-bold text-neural-dark shadow-lg shadow-neon-cyan/20 group-hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-300"
             whileHover={{ scale: 1.05, rotate: 5 }}
             whileTap={{ scale: 0.95 }}
@@ -45,11 +45,10 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
               <motion.div
-                className={`relative px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 ${
-                  isActive(link.href)
-                    ? "text-neural-dark"
-                    : "text-gray-300 hover:text-white"
-                }`}
+                className={`relative px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 ${isActive(link.href)
+                  ? "text-neural-dark"
+                  : "text-gray-300 hover:text-white"
+                  }`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -66,16 +65,21 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <motion.button 
-            className="px-6 py-2.5 font-bold text-neural-dark bg-gradient-to-r from-neon-cyan to-neon-magenta rounded-xl overflow-hidden relative group"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <span className="relative z-10">Get Started</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-neon-magenta to-neon-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </motion.button>
+        {/* CTA Buttons */}
+        <div className="hidden md:flex items-center gap-4">
+          <Link href="/login" className="text-sm font-semibold text-gray-300 hover:text-white transition-colors">
+            Log In
+          </Link>
+          <Link href="/signup">
+            <motion.button
+              className="px-6 py-2.5 font-bold text-neural-dark bg-gradient-to-r from-neon-cyan to-neon-magenta rounded-xl overflow-hidden relative group"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span className="relative z-10">Sign Up</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-neon-magenta to-neon-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </motion.button>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -86,15 +90,15 @@ export default function Navbar() {
             whileTap={{ scale: 0.95 }}
           >
             <div className="w-6 h-5 flex flex-col justify-between">
-              <motion.span 
+              <motion.span
                 animate={{ rotate: mobileMenuOpen ? 45 : 0, y: mobileMenuOpen ? 8 : 0 }}
                 className="w-full h-0.5 bg-gradient-to-r from-neon-cyan to-neon-magenta rounded-full"
               />
-              <motion.span 
+              <motion.span
                 animate={{ opacity: mobileMenuOpen ? 0 : 1 }}
                 className="w-full h-0.5 bg-gradient-to-r from-neon-cyan to-neon-magenta rounded-full"
               />
-              <motion.span 
+              <motion.span
                 animate={{ rotate: mobileMenuOpen ? -45 : 0, y: mobileMenuOpen ? -8 : 0 }}
                 className="w-full h-0.5 bg-gradient-to-r from-neon-cyan to-neon-magenta rounded-full"
               />
@@ -106,7 +110,7 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <motion.div
         initial={false}
-        animate={{ 
+        animate={{
           height: mobileMenuOpen ? "auto" : 0,
           opacity: mobileMenuOpen ? 1 : 0
         }}
@@ -116,19 +120,27 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}>
               <div
-                className={`px-5 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                  isActive(link.href)
-                    ? "bg-gradient-to-r from-neon-cyan to-neon-magenta text-neural-dark"
-                    : "text-gray-300 hover:text-white hover:bg-white/5"
-                }`}
+                className={`px-5 py-3 rounded-xl font-semibold transition-all duration-300 ${isActive(link.href)
+                  ? "bg-gradient-to-r from-neon-cyan to-neon-magenta text-neural-dark"
+                  : "text-gray-300 hover:text-white hover:bg-white/5"
+                  }`}
               >
                 {link.label}
               </div>
             </Link>
           ))}
-          <button className="w-full mt-4 px-5 py-3 font-bold text-neural-dark bg-gradient-to-r from-neon-cyan to-neon-magenta rounded-xl">
-            Get Started
-          </button>
+          <div className="flex flex-col gap-3 mt-4">
+            <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
+              <div className="w-full px-5 py-3 rounded-xl font-semibold text-center text-gray-300 border border-white/10 hover:bg-white/5 transition-colors">
+                Log In
+              </div>
+            </Link>
+            <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
+              <button className="w-full px-5 py-3 font-bold text-neural-dark bg-gradient-to-r from-neon-cyan to-neon-magenta rounded-xl">
+                Sign Up
+              </button>
+            </Link>
+          </div>
         </div>
       </motion.div>
     </motion.nav>

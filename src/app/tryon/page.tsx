@@ -44,13 +44,31 @@ export default function TryOnPage() {
   const handleGetFitPrediction = async () => {
     setLoading(true)
     try {
-      const response = await fetch("/api/recommend", {
+      // Get token from storage
+      const userInfo = localStorage.getItem('userInfo')
+      const token = userInfo ? JSON.parse(userInfo).token : null
+
+      const response = await fetch("/api/try-on", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, outfit: selectedOutfit }),
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": token ? `Bearer ${token}` : ""
+        },
+        body: JSON.stringify({ ...formData, outfit: selectedOutfit, productId: "mock-product-id" }), // Added productId mock
       })
       const data = await response.json()
-      setFitPrediction(data)
+
+      // Adapt backend response to frontend state if needed
+      // Backend returns: session object with fitScore, etc.
+      // Frontend expects: { size, accuracy, comfort }
+      // Let's manually map it if backend names differ, or just use data directly if they match enough.
+      // Backend: { fitScore: number, sizeRecommendation: string, confidenceScore: number }
+
+      setFitPrediction({
+        size: data.sizeRecommendation || "M",
+        accuracy: data.fitScore ? `${data.fitScore}% Match` : "85% Match",
+        comfort: "Perfect Fit" // Mocked on frontend for now
+      })
     } catch (error) {
       console.error("Error:", error)
     } finally {
@@ -70,7 +88,7 @@ export default function TryOnPage() {
     <main className="min-h-screen bg-neural-dark text-white overflow-hidden relative">
       {/* Animated Background */}
       <div className="fixed inset-0 cyber-grid opacity-20" />
-      
+
       {/* Floating orbs */}
       <div className="fixed top-40 right-10 w-80 h-80 bg-neon-magenta/15 rounded-full blur-[120px] animate-float" />
       <div className="fixed bottom-20 left-10 w-96 h-96 bg-neon-cyan/15 rounded-full blur-[150px] animate-float" style={{ animationDelay: "3s" }} />
@@ -96,7 +114,7 @@ export default function TryOnPage() {
               <span className="w-2 h-2 bg-neon-green rounded-full animate-pulse" />
               <span className="text-sm text-gray-300">AI Analysis Ready</span>
             </motion.div>
-            
+
             <h1 className="text-5xl lg:text-7xl font-black mb-4">
               <span className="bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-magenta bg-clip-text text-transparent">
                 Virtual Try-On
@@ -179,7 +197,7 @@ export default function TryOnPage() {
                     <p className="text-gray-400 text-sm">Optional: for visual preview</p>
                   </div>
                 </div>
-                
+
                 <div className="relative">
                   <input
                     type="file"
@@ -244,10 +262,10 @@ export default function TryOnPage() {
                   </div>
                   <h3 className="text-xl font-bold text-white">Select Outfit Type</h3>
                 </div>
-                <OutfitCarousel 
-                  outfits={outfits} 
-                  selectedOutfit={selectedOutfit} 
-                  onSelectOutfit={setSelectedOutfit} 
+                <OutfitCarousel
+                  outfits={outfits}
+                  selectedOutfit={selectedOutfit}
+                  onSelectOutfit={setSelectedOutfit}
                 />
               </div>
 
